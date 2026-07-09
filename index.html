@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solid Rock Group of Schools</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS VARIABLES */
+        :root {
+            --primary: #f1c40f;
+            --secondary: #e67e22;
+            --dark: #2c3e50;
+            --light: #f4f6f9;
+            --text-color: #333;
+            --text-light: #777;
+        }
+
+        /* GLOBAL RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--text-color);
+            transition: 0.4s;
+            overflow-x: hidden;
+        }
+
+        body.dark {
+            background: #121212;
+            color: #e0e0e0;
+        }
+
+        body.dark .news-card, 
+        body.dark .course-card,
+        body.dark .stat-box,
+        body.dark .testimonial-container {
+            background: #1e1e1e;
+            color: white;
+        }
+
+        /* SCROLL BAR */
+        #progressBar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            width: 0%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            z-index: 2000;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: white;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Logo Styling */
+        nav .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        /* If you want to use an Image Logo */
+        .logo-img {
+            height: 45px; /* Adjust height as needed */
+            width: auto;
+            margin-right: 10px;
+        }
+
+        /* If you want to use Text Logo (Fallback) */
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            transition: 0.3s;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: white;
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            background: url("rock1.png") center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .typed-text {
+            color: var(--primary);
+            font-weight: 600;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .btn-hero {
+            padding: 12px 35px;
+            background: var(--primary);
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-hero:hover {
+            background: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* SECTIONS GENERAL */
+        section {
+            padding: 80px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: auto;
+        }
+        
+        body.dark .section-title h2 { color: #fff; }
+        body.dark .section-title p { color: #aaa; }
+
+        /* ABOUT */
+        #about { background: white; }
+        body.dark #about { background: #1e1e1e; }
+
+        /* STATS */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        
+        body.dark .stat-box { background: #2a2a2a; }
+
+        .stat-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .stat-box i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        body.dark .stat-number { color: #fff; }
+
+        /* ACADEMICS */
+        #academics { background: #f0f2f5; }
+        body.dark #academics { background: #181818; }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border-top: 4px solid var(--primary);
+            transition: 0.3s;
+        }
+        body.dark .course-card { background: #1e1e1e; }
+
+        .course-card:hover {
+            transform: scale(1.03);
+        }
+
+        .course-card i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        /* NEWS */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        body.dark .news-card { background: #2a2a2a; }
+
+        .news-card:hover { transform: translateY(-5px); }
+
+        .news-img {
+            height: 200px;
+            width: 100%;
+        }
+        .news-img.n1 { background: linear-gradient(45deg, #f1c40f, #e67e22); }
+        .news-img.n2 { background: linear-gradient(45deg, #3498db, #2c3e50); }
+        .news-img.n3 { background: linear-gradient(45deg, #e74c3c, #c0392b); }
+
+        .news-content { padding: 20px; }
+
+        .date {
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* TESTIMONIALS */
+        #testimonials { background: white; }
+        body.dark #testimonials { background: #1e1e1e; }
+
+        .testimonial-container {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+            background: var(--light);
+            padding: 40px;
+            border-radius: 15px;
+            position: relative;
+        }
+        body.dark .testimonial-container { background: #2a2a2a; }
+
+        .testimonial-container i.fa-quote-left {
+            font-size: 3rem;
+            color: var(--primary);
+            opacity: 0.3;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .user img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* GALLERY */
+        .gallery-controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            border: 2px solid var(--dark);
+            background: transparent;
+            color: var(--dark);
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        body.dark .filter-btn { border-color: white; color: white; }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--dark);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .gallery-item:hover .overlay { opacity: 1; }
+        .overlay i { color: white; font-size: 2rem; }
+
+        /* CONTACT */
+        #contact { background: white; }
+        body.dark #contact { background: #1e1e1e; }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info div {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .contact-info i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-right: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(241, 196, 15, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-group { margin-bottom: 20px; }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            background: var(--light);
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+        }
+        
+        body.dark .form-group input, 
+        body.dark .form-group textarea { background: #2a2a2a; color: white; }
+
+        .form-group input:focus, 
+        .form-group textarea:focus { box-shadow: 0 0 0 2px var(--primary); }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--dark);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover { background: var(--primary); color: var(--dark); }
+
+        /* FOOTER */
+        footer {
+            background: #111;
+            color: white;
+            padding: 50px 10% 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+
+        .footer-col ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-col ul li a:hover { color: var(--primary); padding-left: 5px; }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            color: white;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover { background: var(--primary); color: var(--dark); }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            border: 4px solid white;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* BACK TO TOP */
+        #topBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: var(--dark);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* ANIMATIONS */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav ul {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(0,0,0,0.95);
+                flex-direction: column;
+                text-align: center;
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: 0.5s;
+            }
+
+            nav ul.active { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+            nav ul li { margin: 20px 0; }
+            .menu-btn { display: block; }
+            .hero h1 { font-size: 2.2rem; }
+            .section-title h2 { font-size: 1.8rem; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Progress Bar -->
+    <div id="progressBar"></div>
+
+       <!-- Navigation -->
+    <nav>
+        <!-- THIS IS THE SECTION TO EDIT -->
+        <a href="index.html" class="logo">
+            <!-- 1. ADD YOUR LOGO IMAGE HERE -->
+            <!-- Replace 'logo.png' with your actual file name (e.g., 'school-logo.jpg') -->
+            <img src="logo.png"class="logo-img">
+            
+            <!-- 2. THIS IS THE TEXT "Solid Rock" -->
+            <span class="logo-text">Solid<span>Rock</span></span>
+        </a>
+        
+        <div class="menu-btn" onclick="toggleMenu()">
+            <i class="fas fa-bars" id="menu-icon"></i>
+        </div>
+
+        <ul id="nav-links">
+            <!-- target="_blank" added to open in new tabs as requested -->
+            <li><a href="index.html" target="_blank">Home</a></li>
+            <li><a href="about.html" target="_blank">About</a></li>
+            <li><a href="academics.html" target="_blank">Academics</a></li>
+            <li><a href="news.html" target="_blank">News</a></li>
+            <li><a href="gallery.html" target="_blank">Gallery</a></li>
+            <li><a href="contact.html" target="_blank">Contact</a></li>
+            <li><a href="registation2.html" target="_blank">Registration</a></li>
+
+            <li><button onclick="toggleDark()" style="background:none; border:none; cursor:pointer; font-size:1.2rem;">🌙</button></li>
+        </ul>
+    </nav>; font-size:1.2rem;">🌙</button></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to <span>Solid Rock</span></h1>
+            <p>The Rock That Sparkles.</p>
+            <p class="typed-text" id="typewriter"></p>
+            <br>
+            <a href="#about" class="btn-hero">Discover More</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="reveal">
+        <div class="section-title">
+            <h2>About Us</h2>
+            <p>Providing quality education rooted in Christian values.</p>
+        </div>
+        <p style="text-align: center; max-width: 800px; margin: auto; line-height: 1.8;">
+            Solid Rock Group of Schools is dedicated to nurturing disciplined, innovative, and responsible leaders. 
+            Our holistic approach ensures that every student excels academically, spiritually, and socially. 
+            Founded on principles of integrity and excellence, we stand as a beacon of quality education in Zimbabwe.
+            <br><br>
+            Located in Domboshava, Zimbabwe, we are a private, Christian-based institution offering ZIMSEC and Cambridge-accredited education. 
+            Known for affordability, we provide day and boarding facilities for A-Level, emphasizing sciences, commercials, and humanities.
+        </p>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats" class="reveal">
+        <div class="stats-container">
+            <div class="stat-box">
+                <i class="fas fa-graduation-cap"></i>
+                <div class="stat-number" data-target="100">0</div>
+                <p>Pass Rate %</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-user-graduate"></i>
+                <div class="stat-number" data-target="500">0</div>
+                <p>Students</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <div class="stat-number" data-target="50">0</div>
+                <p>Expert Teachers</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-award"></i>
+                <div class="stat-number" data-target="25">0</div>
+                <p>Awards Won</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academics Section -->
+    <section id="academics" class="reveal">
+        <div class="section-title">
+            <h2>Academic Programs</h2>
+            <p>We offer diverse curriculum pathways to suit every learner's potential.</p>
+        </div>
+        <div class="courses-grid">
+            <div class="course-card">
+                <i class="fas fa-flask"></i>
+                <h3>Sciences</h3>
+                <p>Physics, Chemistry, Biology, and Mathematics for future innovators.</p>
+            </div>
+            <div class="course-card">
+                <i class="fas fa-landmark"></i>
+                <h3>Humanities</h3>
+                <p>History, Geography, and Divinity shaping critical thinkers.</p>
+            </div>
+            <div class="course-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Commercials</h3>
+                <p>Accounting, Business Studies, and Economics for future leaders.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news" class="reveal">
+        <div class="section-title">
+            <h2>Latest News</h2>
+            <p>Stay updated with the latest happenings at Solid Rock.</p>
+        </div>
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-img n1"></div>
+                <div class="news-content">
+                    <span class="date">March 15, 2026</span>
+                    <h3>Sports Day 2026</h3>
+                    <p>Students participated in the annual sports competition with great zeal and enthusiasm.</p>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-img n2"></div>
+                <div class="news-content">
+                    <span class="date">Feb 20, 2026</span>
+                    <h3>New Computer Lab</h3>
+                    <p>Our school launched a modern ICT lab equipped with high-speed internet and latest hardware.</p>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-img n3"></div>
+                <div class="news-content">
+                    <span class="date">Jan 10, 2026</span>
+                    <h3>Academic Awards</h3>
+                    <p>Top students received excellence awards for outstanding performance in ZIMSEC exams.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="reveal">
+        <div class="section-title">
+            <h2>What Parents Say</h2>
+        </div>
+        <div class="testimonial-container">
+            <i class="fas fa-quote-left"></i>
+            <p class="testimonial-text">"Solid Rock has transformed my child. The discipline and academic focus are exactly what we needed. The teachers are dedicated and the environment is conducive for learning."</p>
+            <div class="user">
+                <img src="Jayden.PNG">
+                <h4>Mr.J Chabveka</h4>
+                <p>Parent</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="reveal">
+        <div class="section-title">
+            <h2>School Gallery</h2>
+        </div>
+        
+        <div class="gallery-controls">
+            <button class="filter-btn active" onclick="filterImages('all')">All</button>
+            <button class="filter-btn" onclick="filterImages('sports')">Sports</button>
+            <button class="filter-btn" onclick="filterImages('events')">Events</button>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item sports">
+                <img src="karate.png">
+                <div class="overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="gallery-item events">
+                <img src="pledge.png">
+                <div class="overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="gallery-item sports">
+                <img src="school2.png">
+                <div class="overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="gallery-item events">
+                <img src="Assembly.png">
+                <div class="overlay"><i class="fas fa-expand"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="reveal">
+        <div class="section-title">
+            <h2>Contact Us</h2>
+        </div>
+        
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3 style="margin-bottom: 30px;">Get in touch</h3>
+                <div>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Address</h4>
+                        <p>Domboshava, Zimbabwe</p>
+                    </div>
+                </div>
+                <div>
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <p>info@solidrockschool.com</p>
+                    </div>
+                </div>
+                <div>
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>+263 773022249</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form onsubmit="return validateForm(event)">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Solid Rock Schools</h4>
+                <p style="color:#aaa; font-size:0.9rem;">Excellence, Discipline, Innovation. Building the leaders of tomorrow on a solid foundation.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#academics">Academics</a></li>
+                    <li><a href="#news">News</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Solid Rock Group of Schools. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <img id="modalImg" src="">
+    </div>
+
+    <!-- Back to Top -->
+    <div id="topBtn" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></div>
+
+    <script>
+        /* SCROLL BAR & BACK TO TOP */
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+
+            let topBtn = document.getElementById("topBtn");
+            if (winScroll > 300) {
+                topBtn.style.display = "flex";
+            } else {
+                topBtn.style.display = "none";
+            }
+        };
+
+        /* MOBILE MENU */
+        function toggleMenu() {
+            let navLinks = document.getElementById("nav-links");
+            let icon = document.getElementById("menu-icon");
+            navLinks.classList.toggle("active");
+            
+            if(navLinks.classList.contains("active")) {
+                icon.classList.remove("fa-bars");
+                icon.classList.add("fa-times");
+            } else {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+            }
+        }
+
+        /* DARK MODE */
+        function toggleDark() {
+            document.body.classList.toggle("dark");
+        }
+
+        /* COUNTER ANIMATION */
+        const counters = document.querySelectorAll(".stat-number");
+        const speed = 200;
+
+        const runCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute("data-target");
+                const count = +counter.innerText;
+                const inc = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + inc);
+                    setTimeout(runCounters, 1);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        };
+
+        /* REVEAL ON SCROLL */
+        window.addEventListener("scroll", () => {
+            document.querySelectorAll(".reveal").forEach(el => {
+                let windowHeight = window.innerHeight;
+                let elementTop = el.getBoundingClientRect().top;
+                let elementVisible = 150;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add("active");
+                    if(el.id === 'stats') runCounters();
+                }
+            });
+        });
+
+        /* TYPEWRITER EFFECT */
+        const phrases = ["Excellence • Discipline • Innovation", "Building Future Leaders", "Faith & Knowledge"];
+        let i = 0;
+        let j = 0;
+        let currentPhrase = [];
+        let isDeleting = false;
+        let isEnd = false;
+
+        function loopTypewriter() {
+            isEnd = false;
+            let typewriter = document.getElementById("typewriter");
+            
+            if (i < phrases.length) {
+                if (!isDeleting && j <= phrases[i].length) {
+                    currentPhrase.push(phrases[i][j]);
+                    typewriter.innerHTML = currentPhrase.join('');
+                    j++;
+                }
+
+                if (isDeleting && j <= phrases[i].length) {
+                    currentPhrase.pop(phrases[i][j]);
+                    typewriter.innerHTML = currentPhrase.join('');
+                    j--;
+                }
+
+                if (j == phrases[i].length) {
+                    isEnd = true;
+                    isDeleting = true;
+                }
+
+                if (isDeleting && j === 0) {
+                    currentPhrase = [];
+                    isDeleting = false;
+                    i++;
+                    if (i === phrases.length) {
+                        i = 0;
+                    }
+                }
+            }
+            
+            const spedUp = Math.random() * (80 - 50) + 50;
+            const normalSpeed = Math.random() * (300 - 200) + 200;
+            const time = isEnd ? 2000 : isDeleting ? spedUp : normalSpeed;
+            
+            setTimeout(loopTypewriter, time);
+        }
+        
+        loopTypewriter();
+
+        /* FILTER GALLERY */
+        function filterImages(cat) {
+            const items = document.querySelectorAll(".gallery-item");
+            const buttons = document.querySelectorAll(".filter-btn");
+
+            buttons.forEach(btn => btn.classList.remove("active"));
+            event.target.classList.add("active");
+
+            items.forEach(item => {
+                if (cat === "all" || item.classList.contains(cat)) {
+                    item.style.display = "block";
+                    item.style.animation = "fadeIn 0.5s ease";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        }
+
+        /* MODAL */
+        document.querySelectorAll(".gallery-item").forEach(item => {
+            item.onclick = () => {
+                let img = item.querySelector("img");
+                document.getElementById("modal").style.display = "flex";
+                document.getElementById("modalImg").src = img.src;
+            };
+        });
+
+        function closeModal() {
+            document.getElementById("modal").style.display = "none";
+        }
+        
+        document.getElementById("modal").addEventListener('click', function(e) {
+            if(e.target !== document.getElementById("modalImg")) {
+                closeModal();
+            }
+        });
+
+        /* FORM VALIDATION */
+        function validateForm(e) {
+            e.preventDefault();
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let message = document.getElementById("message").value;
+
+            if (name.length < 3) {
+                alert("Please enter a valid name (at least 3 characters)");
+                return false;
+            }
+            
+            if (!email.includes("@") || !email.includes(".")) {
+                alert("Please enter a valid email address");
+                return false;
+            }
+            
+            if(message.trim() === "") {
+                alert("Please write a message");
+                return false;
+            }
+
+            alert("Message Sent Successfully! We will get back to you soon.");
+            document.querySelector("form").reset();
+            return true;
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    </script>
+</body>
+</html>

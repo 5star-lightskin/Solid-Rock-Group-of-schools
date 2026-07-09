@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration | Solid Rock Group of schools</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1419;
+      --bg-elevated: #1a2027;
+      --fg: #f4f1eb;
+      --fg-muted: #9ca3af;
+      --accent: #d4a853;
+      --accent-hover: #e6bc6a;
+      --card: #1e262f;
+      --border: #2d3740;
+      --error: #ef6b6b;
+      --success: #5cb88f;
+      --input-bg: #141a21;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--fg);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: 'Fraunces', serif; }
+
+    .bg-pattern {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-pattern::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background-image: 
+        radial-gradient(ellipse at 20% 30%, rgba(212, 168, 83, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(212, 168, 83, 0.05) 0%, transparent 40%);
+    }
+
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(212, 168, 83, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 168, 83, 0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .floating-shape {
+      position: absolute;
+      border: 1px solid rgba(212, 168, 83, 0.15);
+      border-radius: 4px;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-30px) rotate(3deg); }
+    }
+
+    .form-container {
+      background: linear-gradient(135deg, var(--card) 0%, var(--bg-elevated) 100%);
+      border: 1px solid var(--border);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(212, 168, 83, 0.05) inset;
+    }
+
+    .input-field {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.15);
+    }
+
+    .input-field::placeholder { color: var(--fg-muted); }
+
+    .input-field.error {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px rgba(239, 107, 107, 0.15);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, #c49a47 100%);
+      color: var(--bg);
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent-hover) 0%, var(--accent) 100%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -10px rgba(212, 168, 83, 0.4); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary span { position: relative; z-index: 1; }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--fg-muted);
+      transition: all 0.3s;
+    }
+
+    .btn-secondary:hover { border-color: var(--fg-muted); color: var(--fg); }
+
+    /* Progress steps */
+    .step-item { position: relative; }
+    .step-item::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 100%;
+      width: 40px; height: 2px;
+      background: var(--border);
+      transform: translateY(-50%);
+    }
+    .step-item:last-child::after { display: none; }
+
+    .step-circle {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      z-index: 1;
+      font-size: 13px;
+    }
+
+    .step-item.active .step-circle,
+    .step-item.completed .step-circle {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--bg);
+    }
+    .step-item.completed::after { background: var(--accent); }
+
+    /* Form steps animation */
+    .form-step {
+      display: none;
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    .form-step.active {
+      display: block;
+      animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .form-step.exit {
+      animation: slideOut 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideOut {
+      from { opacity: 1; transform: translateX(0); }
+      to { opacity: 0; transform: translateX(-20px); }
+    }
+
+    /* Label animation */
+    .input-group { position: relative; }
+    .input-label {
+      position: absolute;
+      left: 12px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--fg-muted);
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      background: transparent;
+      padding: 0 4px;
+      font-size: 14px;
+    }
+    .input-field:focus ~ .input-label,
+    .input-field:not(:placeholder-shown) ~ .input-label {
+      top: 0;
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--card);
+    }
+
+    /* Select styling */
+    select.input-field {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 16px;
+      padding-right: 36px;
+    }
+
+    /* Success state */
+    .success-container {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+    .success-container.show {
+      display: block;
+      animation: fadeIn 0.5s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .checkmark-circle {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--success) 0%, #4aa67d 100%);
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    @keyframes scaleIn { from { transform: scale(0); } to { transform: scale(1); } }
+    .checkmark {
+      stroke-dasharray: 50;
+      stroke-dashoffset: 50;
+      animation: drawCheck 0.5s ease forwards 0.2s;
+    }
+    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+
+    /* Entrance animations */
+    .entrance-fade {
+      opacity: 0;
+      transform: translateY(15px);
+      animation: entranceFade 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes entranceFade { to { opacity: 1; transform: translateY(0); } }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    
+    .input-field:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background -->
+  <div class="bg-pattern">
+    <div class="grid-overlay"></div>
+    <div class="floating-shape" style="top: 15%; left: 10%; width: 80px; height: 80px; animation-delay: 0s;"></div>
+    <div class="floating-shape" style="top: 60%; left: 5%; width: 40px; height: 40px; animation-delay: -5s;"></div>
+    <div class="floating-shape" style="top: 25%; right: 15%; width: 60px; height: 60px; animation-delay: -10s;"></div>
+    <div class="floating-shape" style="bottom: 20%; right: 8%; width: 100px; height: 100px; animation-delay: -15s;"></div>
+  </div>
+
+  <main class="relative z-10 min-h-screen flex items-center justify-center px-4 py-6">
+    <div class="w-full max-w-xl">
+      <!-- Header -->
+      <header class="text-center mb-5 entrance-fade">
+        <div class="inline-flex items-center gap-2 mb-3">
+          <svg class="w-8 h-8 text-[var(--accent)]" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 4L4 12L20 20L36 12L20 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M10 16V26L20 32L30 26V16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M36 12V24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="font-display text-lg font-semibold tracking-wide">Solid Rock</span>
+        </div>
+        <h1 class="font-display text-2xl md:text-3xl font-bold mb-2">Student Registration</h1>
+        <p class="text-sm text-[var(--fg-muted)]">Complete the form below to begin your enrollment journey</p>
+      </header>
+
+      <!-- Progress Steps -->
+      <nav class="flex justify-center gap-3 mb-5 entrance-fade delay-1" aria-label="Form progress">
+        <div class="step-item active" data-step="1">
+          <div class="step-circle">
+            <span class="step-number">1</span>
+            <svg class="step-check hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <span class="text-xs mt-1.5 block text-center text-[var(--fg-muted)]">Personal</span>
+        </div>
+        <div class="step-item" data-step="2">
+          <div class="step-circle">
+            <span class="step-number">2</span>
+            <svg class="step-check hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <span class="text-xs mt-1.5 block text-center text-[var(--fg-muted)]">Academic</span>
+        </div>
+        <div class="step-item" data-step="3">
+          <div class="step-circle">
+            <span class="step-number">3</span>
+            <svg class="step-check hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <span class="text-xs mt-1.5 block text-center text-[var(--fg-muted)]">Guardian</span>
+        </div>
+        <div class="step-item" data-step="4">
+          <div class="step-circle">
+            <span class="step-number">4</span>
+            <svg class="step-check hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <span class="text-xs mt-1.5 block text-center text-[var(--fg-muted)]">Review</span>
+        </div>
+      </nav>
+
+      <!-- Form Container -->
+      <div class="form-container rounded-xl p-5 md:p-6 entrance-fade delay-2">
+        <form id="registrationForm" novalidate>
+          
+          <!-- Step 1: Personal Information -->
+          <div class="form-step active" data-step="1">
+            <h2 class="font-display text-xl font-semibold mb-4">Personal Information</h2>
+            
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="input-group">
+                <input type="text" id="firstName" name="firstName" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder=" " required>
+                <label for="firstName" class="input-label">First Name</label>
+              </div>
+              <div class="input-group">
+                <input type="text" id="lastName" name="lastName" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder=" " required>
+                <label for="lastName" class="input-label">Last Name</label>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4 mt-4">
+              <div class="input-group">
+                <input type="date" id="dob" name="dob" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" required>
+                <label for="dob" class="input-label" style="top: 0; font-size: 11px; background: var(--card); color: var(--accent);">Date of Birth</label>
+              </div>
+              <div class="input-group">
+                <select id="gender" name="gender" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" required>
+                  <option value="" disabled selected>Select Gender</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
+                  <option value="prefer-not">Prefer not to say</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <div class="input-group">
+                <input type="email" id="email" name="email" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder=" " required>
+                <label for="email" class="input-label">Email Address</label>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <div class="input-group">
+                <input type="tel" id="phone" name="phone" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder=" ">
+                <label for="phone" class="input-label">Phone Number</label>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <label class="block text-xs text-[var(--fg-muted)] mb-1.5">Address</label>
+              <div class="space-y-2">
+                <input type="text" id="street" name="street" class="input-field w-full px-3 py-2 rounded-lg text-sm" placeholder="Street Address">
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+                  <input type="text" id="city" name="city" class="input-field w-full px-3 py-2 rounded-lg text-sm" placeholder="City">
+                </div>
+              </div>
+            </div>
+          </div> 
+          <!-- END Step 1 -->
+
+          <!-- Step 2: Academic Information -->
+          <div class="form-step" data-step="2">
+            <h2 class="font-display text-xl font-semibold mb-4">Academic Information</h2>
+            
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="input-group">
+                <select id="gradeLevel" name="gradeLevel" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" required>
+                  <option value="" disabled selected>Select Grade</option>
+                  <option value="1">Form 1</option>
+                  <option value="2">Form 2</option>
+                  <option value="3">Form 3</option>
+                  <option value="4">Form 4</option>
+                  <option value="5">Form 5</option>
+                  <option value="6">Form 6</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <select id="year" name="year" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" required>
+                  <option value="" disabled selected>Academic Year</option>
+                  <option value="2025">2025-2026</option>
+                  <option value="2026">2026-2027</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <div class="input-group">
+                <input type="text" id="previousSchool" name="previousSchool" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder=" ">
+                <label for="previousSchool" class="input-label">Previous School (Optional)</label>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <label class="block text-xs text-[var(--fg-muted)] mb-2">Programs of Interest</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-[var(--border)] cursor-pointer hover:border-[var(--accent)] transition-colors">
+                  <input type="checkbox" name="programs" value="stem" class="w-3.5 h-3.5 accent-[var(--accent)]">
+                  <span class="text-xs">STEM Program</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-[var(--border)] cursor-pointer hover:border-[var(--accent)] transition-colors">
+                  <input type="checkbox" name="programs" value="arts" class="w-3.5 h-3.5 accent-[var(--accent)]">
+                  <span class="text-xs">Visual Arts</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-[var(--border)] cursor-pointer hover:border-[var(--accent)] transition-colors">
+                  <input type="checkbox" name="programs" value="music" class="w-3.5 h-3.5 accent-[var(--accent)]">
+                  <span class="text-xs">Music Program</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-[var(--border)] cursor-pointer hover:border-[var(--accent)] transition-colors">
+                  <input type="checkbox" name="programs" value="athletics" class="w-3.5 h-3.5 accent-[var(--accent)]">
+                  <span class="text-xs">Athletics</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Guardian Information -->
+          <div class="form-step" data-step="3">
+            <h2 class="font-display text-xl font-semibold mb-4">Parent / Guardian Information</h2>
+            
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="input-group">
+                <input type="text" id="guardianName" name="guardianName" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder=" " required>
+                <label for="guardianName" class="input-label">Full Name</label>
+              </div>
+              <div class="input-group">
+                <select id="relationship" name="relationship" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" required>
+                  <option value="" disabled selected>Relationship</option>
+                  <option value="father">Father</option>
+                  <option value="mother">Mother</option>
+                  <option value="guardian">Legal Guardian</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4 mt-4">
+              <div class="input-group">
+                <input type="email" id="guardianEmail" name="guardianEmail" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder=" " required>
+                <label for="guardianEmail" class="input-label">Email Address</label>
+              </div>
+              <div class="input-group">
+                <input type="tel" id="guardianPhone" name="guardianPhone" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder=" " required>
+                <label for="guardianPhone" class="input-label">Phone Number</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Review -->
+          <div class="form-step" data-step="4">
+            <h2 class="font-display text-xl font-semibold mb-4">Review Your Information</h2>
+            
+            <div class="space-y-3">
+              <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--input-bg)]">
+                <h3 class="text-[var(--accent)] font-semibold text-sm mb-2">Personal Information</h3>
+                <div id="reviewPersonal" class="grid md:grid-cols-2 gap-1.5 text-xs"></div>
+              </div>
+
+              <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--input-bg)]">
+                <h3 class="text-[var(--accent)] font-semibold text-sm mb-2">Academic Information</h3>
+                <div id="reviewAcademic" class="grid md:grid-cols-2 gap-1.5 text-xs"></div>
+              </div>
+
+              <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--input-bg)]">
+                <h3 class="text-[var(--accent)] font-semibold text-sm mb-2">Guardian Information</h3>
+                <div id="reviewGuardian" class="grid md:grid-cols-2 gap-1.5 text-xs"></div>
+              </div>
+
+              <label class="flex items-start gap-2 p-3 rounded-lg border border-[var(--border)] cursor-pointer hover:border-[var(--accent)] transition-colors">
+                <input type="checkbox" id="terms" name="terms" class="mt-0.5 w-4 h-4 accent-[var(--accent)]" required>
+                <span class="text-xs text-[var(--fg-muted)]">
+                  I confirm that all information provided is accurate and complete.
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Form Navigation -->
+          <div class="flex justify-between mt-5 pt-4 border-t border-[var(--border)]">
+            <button type="button" id="prevBtn" class="btn-secondary px-4 py-2 rounded-lg text-sm hidden">
+              <span class="flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Previous
+              </span>
+            </button>
+            <button type="button" id="nextBtn" class="btn-primary px-5 py-2 rounded-lg text-sm ml-auto">
+              <span class="flex items-center gap-1.5">
+                Continue
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+            </button>
+            <button type="submit" id="submitBtn" class="btn-primary px-5 py-2 rounded-lg text-sm ml-auto hidden">
+              <span class="flex items-center gap-1.5">
+                Submit Application
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              </span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Success State -->
+        <div class="success-container" id="successState">
+          <div class="checkmark-circle">
+            <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline class="checkmark" points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h2 class="font-display text-2xl font-bold mb-2">Application Submitted</h2>
+          <p class="text-sm text-[var(--fg-muted)] mb-4 max-w-sm mx-auto">Thank you for your application to Solid Rock.</p>
+          <button type="button" onclick="location.reload()" class="btn-secondary px-5 py-2 rounded-lg text-sm mt-4 block mx-auto">Start New Application</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Initialize variables
+    const form = document.getElementById('registrationForm');
+    const steps = document.querySelectorAll('.form-step');
+    const stepItems = document.querySelectorAll('.step-item');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const successState = document.getElementById('successState');
+
+    let currentStep = 1;
+    const totalSteps = 4;
+
+    const gradeLabels = { '1': 'Form 1', '2': 'Form 2', '3': 'Form 3', '4': 'Form 4', '5': 'Form 5', '6': 'Form 6' };
+
+    function updateProgress() {
+      stepItems.forEach((item, index) => {
+        const stepNum = index + 1;
+        const circle = item.querySelector('.step-circle');
+        const number = item.querySelector('.step-number');
+        const check = item.querySelector('.step-check');
+
+        item.classList.remove('active', 'completed');
+        number.classList.remove('hidden');
+        check.classList.add('hidden');
+
+        if (stepNum < currentStep) {
+          item.classList.add('completed');
+          number.classList.add('hidden');
+          check.classList.remove('hidden');
+        } else if (stepNum === currentStep) {
+          item.classList.add('active');
+        }
+      });
+
+      prevBtn.classList.toggle('hidden', currentStep === 1);
+      nextBtn.classList.toggle('hidden', currentStep === totalSteps);
+      submitBtn.classList.toggle('hidden', currentStep !== totalSteps);
+    }
+
+    function showStep(stepNum) {
+      steps.forEach((step, index) => {
+        step.classList.remove('active', 'exit');
+        if (index + 1 === stepNum) {
+          step.classList.add('active');
+        }
+      });
+
+      if (stepNum === 4) populateReview();
+      updateProgress();
+    }
+
+    function validateStep(stepNum) {
+      const currentStepEl = document.querySelector(`.form-step[data-step="${stepNum}"]`);
+      const requiredFields = currentStepEl.querySelectorAll('[required]');
+      let isValid = true;
+
+      requiredFields.forEach(field => {
+        field.classList.remove('error');
+        if (!field.value || (field.type === 'checkbox' && !field.checked)) {
+          field.classList.add('error');
+          isValid = false;
+        }
+      });
+      return isValid;
+    }
+
+    function populateReview() {
+      const formData = new FormData(form);
+      document.getElementById('reviewPersonal').innerHTML = `<p><span class="text-[var(--fg-muted)]">Name:</span> ${formData.get('firstName')} ${formData.get('lastName')}</p><p><span class="text-[var(--fg-muted)]">Email:</span> ${formData.get('email')}</p>`;
+      document.getElementById('reviewAcademic').innerHTML = `<p><span class="text-[var(--fg-muted)]">Grade:</span> ${gradeLabels[formData.get('gradeLevel')]}</p>`;
+      document.getElementById('reviewGuardian').innerHTML = `<p><span class="text-[var(--fg-muted)]">Name:</span> ${formData.get('guardianName')}</p>`;
+    }
+
+    nextBtn.addEventListener('click', () => {
+      if (validateStep(currentStep)) {
+        currentStep++;
+        showStep(currentStep);
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      currentStep--;
+      showStep(currentStep);
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!document.getElementById('terms').checked) return;
+      
+      form.style.display = 'none';
+      successState.classList.add('show');
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academics - Solid Rock Group of Schools</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS VARIABLES */
+        :root {
+            --primary: #f1c40f;
+            --secondary: #e67e22;
+            --dark: #2c3e50;
+            --light: #f4f6f9;
+            --text-color: #333;
+            --text-light: #777;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--text-color);
+            transition: 0.4s;
+        }
+
+        body.dark {
+            background: #121212;
+            color: #e0e0e0;
+        }
+
+        /* SCROLL BAR */
+        #progressBar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            width: 0%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            z-index: 2000;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: white;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        nav .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white;
+            text-decoration: none;
+        }
+        
+        nav .logo span { color: var(--primary); }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            transition: 0.3s;
+        }
+
+        nav ul li { margin-left: 30px; }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after,
+        nav ul li a.active::after { width: 100%; }
+        nav ul li a.active { color: var(--primary); }
+
+        .menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: white;
+        }
+
+        /* PAGE HEADER */
+        .page-header {
+            padding-top: 150px;
+            padding-bottom: 50px;
+            text-align: center;
+            background: white;
+        }
+        body.dark .page-header { background: #1e1e1e; }
+
+        .page-header h1 {
+            font-size: 3rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        body.dark .page-header h1 { color: white; }
+        
+        .page-header span { color: var(--primary); }
+
+        /* SECTIONS */
+        section {
+            padding: 80px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        body.dark .section-title h2 { color: white; }
+        
+        .section-title p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: auto;
+        }
+
+        /* CURRICULUM CARDS */
+        .curriculum-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .curriculum-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.4s;
+            position: relative;
+        }
+        body.dark .curriculum-card { background: #1e1e1e; }
+
+        .curriculum-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--dark), #34495e);
+            padding: 25px;
+            text-align: center;
+            color: white;
+        }
+        
+        .curriculum-card:nth-child(2) .card-header {
+            background: linear-gradient(135deg, var(--secondary), #d35400);
+        }
+
+        .card-header i { font-size: 2.5rem; margin-bottom: 10px; }
+        .card-header h3 { font-size: 1.5rem; }
+
+        .card-body { padding: 30px; }
+        .card-body p { margin-bottom: 20px; color: var(--text-light); }
+        
+        .card-body ul {
+            list-style: none;
+        }
+
+        .card-body ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        body.dark .card-body ul li { border-color: #333; }
+
+        .card-body ul li i {
+            color: var(--primary);
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* A-LEVEL SUBJECTS TABS */
+        .alevel-section {
+            background: white;
+        }
+        body.dark .alevel-section { background: #1e1e1e; }
+
+        .tabs-container {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .tab-btn {
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid var(--dark);
+            color: var(--dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 5px;
+            border-radius: 30px;
+        }
+        body.dark .tab-btn { border-color: white; color: white; }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--dark);
+        }
+
+        .subject-grid {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .subject-grid.active { display: grid; }
+
+        .subject-item {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            border-left: 4px solid var(--primary);
+            transition: 0.3s;
+        }
+        body.dark .subject-item { background: #2a2a2a; }
+
+        .subject-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111;
+            color: white;
+            padding: 50px 10% 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+
+        .footer-col ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-col ul li a:hover { color: var(--primary); padding-left: 5px; }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            color: white;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover { background: var(--primary); color: var(--dark); }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        /* BACK TO TOP */
+        #topBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: var(--dark);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav ul {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(0,0,0,0.95);
+                flex-direction: column;
+                text-align: center;
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: 0.5s;
+            }
+            nav ul.active { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+            nav ul li { margin: 20px 0; }
+            .menu-btn { display: block; }
+            .page-header h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Progress Bar -->
+    <div id="progressBar"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">Solid<span>Rock</span></a>
+        <div class="menu-btn" onclick="toggleMenu()">
+            <i class="fas fa-bars" id="menu-icon"></i>
+        </div>
+        <ul id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="academics.html" class="active">Academics</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><button onclick="toggleDark()" style="background:none; border:none; cursor:pointer; font-size:1.2rem;">🌙</button></li>
+        </ul>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Academic <span>Programs</span></h1>
+        <p style="color: var(--text-light);">Excellence in ZIMSEC and Cambridge Curricula</p>
+    </div>
+
+    <!-- Curriculum Section -->
+    <section class="reveal">
+        <div class="section-title">
+            <h2>Our Curriculum</h2>
+            <p>We offer a blend of local and international syllabi to prepare students for global opportunities.</p>
+        </div>
+
+        <div class="curriculum-grid">
+            <!-- ZIMSEC Card -->
+            <div class="curriculum-card">
+                <div class="card-header">
+                    <i class="fas fa-flag"></i>
+                    <h3>ZIMSEC</h3>
+                </div>
+                <div class="card-body">
+                    <p>The Zimbabwe School Examinations Council curriculum, focused on local context and standards.</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Nationally Recognized</li>
+                        <li><i class="fas fa-check-circle"></i> Focus on Local Content</li>
+                        <li><i class="fas fa-check-circle"></i> O-Level & A-Level</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Cambridge Card -->
+            <div class="curriculum-card">
+                <div class="card-header">
+                    <i class="fas fa-globe-africa"></i>
+                    <h3>Cambridge</h3>
+                </div>
+                <div class="card-body">
+                    <p>Cambridge Assessment International Education, preparing students for international universities.</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> International Recognition</li>
+                        <li><i class="fas fa-check-circle"></i> Critical Thinking Focus</li>
+                        <li><i class="fas fa-check-circle"></i> IGCSE & AS/A-Level</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- A-Level Subjects Section -->
+    <section class="alevel-section reveal">
+        <div class="section-title">
+            <h2>A-Level Subjects</h2>
+            <p>Specialized pathways to suit every learner's career goals.</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="showTab('sciences')">Sciences</button>
+            <button class="tab-btn" onclick="showTab('commercials')">Commercials</button>
+            <button class="tab-btn" onclick="showTab('humanities')">Humanities</button>
+        </div>
+
+        <!-- Subject Grids -->
+        <div id="sciences" class="subject-grid active">
+            <div class="subject-item">Mathematics</div>
+            <div class="subject-item">Physics</div>
+            <div class="subject-item">Chemistry</div>
+            <div class="subject-item">Biology</div>
+            <div class="subject-item">Computer Science</div>
+            <div class="subject-item">Geography</div>
+        </div>
+
+        <div id="commercials" class="subject-grid">
+            <div class="subject-item">Accounting</div>
+            <div class="subject-item">Business Studies</div>
+            <div class="subject-item">Economics</div>
+            <div class="subject-item">Statistics</div>
+            <div class="subject-item">Computer Science</div>
+        </div>
+
+        <div id="humanities" class="subject-grid">
+            <div class="subject-item">History</div>
+            <div class="subject-item">Divinity</div>
+            <div class="subject-item">Literature</div>
+            <div class="subject-item">Sociology</div>
+            <div class="subject-item">Psychology</div>
+        </div>
+    </section>
+
+    <!-- Extra-Curricular -->
+    <section class="reveal">
+        <div class="section-title">
+            <h2>Beyond the Classroom</h2>
+        </div>
+        <div class="curriculum-grid">
+            <div class="subject-item"><i class="fas fa-robot" style="display:block; font-size:2rem; color:var(--secondary); margin-bottom:10px;"></i> Robotics Club</div>
+            <div class="subject-item"><i class="fas fa-futbol" style="display:block; font-size:2rem; color:var(--secondary); margin-bottom:10px;"></i> Sports Academy</div>
+            <div class="subject-item"><i class="fas fa-music" style="display:block; font-size:2rem; color:var(--secondary); margin-bottom:10px;"></i> Music & Arts</div>
+            <div class="subject-item"><i class="fas fa-hands-helping" style="display:block; font-size:2rem; color:var(--secondary); margin-bottom:10px;"></i> Community Service</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Solid Rock Schools</h4>
+                <p style="color:#aaa; font-size:0.9rem;">Excellence, Discipline, Innovation. Building the leaders of tomorrow on a solid foundation.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="academics.html">Academics</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Solid Rock Group of Schools. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <div id="topBtn" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></div>
+
+    <script>
+        /* SCROLL BAR & BACK TO TOP */
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+
+            let topBtn = document.getElementById("topBtn");
+            if (winScroll > 300) {
+                topBtn.style.display = "flex";
+            } else {
+                topBtn.style.display = "none";
+            }
+
+            // Reveal Animation
+            document.querySelectorAll(".reveal").forEach(el => {
+                let windowHeight = window.innerHeight;
+                let elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 150) {
+                    el.classList.add("active");
+                }
+            });
+        };
+
+        /* MOBILE MENU */
+        function toggleMenu() {
+            let navLinks = document.getElementById("nav-links");
+            let icon = document.getElementById("menu-icon");
+            navLinks.classList.toggle("active");
+            
+            if(navLinks.classList.contains("active")) {
+                icon.classList.remove("fa-bars");
+                icon.classList.add("fa-times");
+            } else {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+            }
+        }
+
+        /* DARK MODE */
+        function toggleDark() {
+            document.body.classList.toggle("dark");
+        }
+
+        /* TABS */
+        function showTab(tabName) {
+            // Remove active class from all buttons
+            document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+            // Add active class to clicked button (using event target)
+            event.target.classList.add("active");
+
+            // Hide all grids
+            document.querySelectorAll(".subject-grid").forEach(grid => grid.classList.remove("active"));
+            // Show selected grid
+            document.getElementById(tabName).classList.add("active");
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    </script>
+</body>
+</html>
